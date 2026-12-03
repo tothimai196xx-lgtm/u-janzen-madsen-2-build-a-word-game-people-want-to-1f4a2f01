@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD SURGEON — cut one letter, keep it a real word</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage">
+  <!-- HOW TO PLAY / TITLE -->
+  <section id="screen-title" class="screen">
+    <p class="kicker">A WORD GAME WITH A SCALPEL</p>
+    <h1>WORD SURGEON</h1>
+    <p class="tagline">Operate on words: cut exactly <b>one letter</b> per turn — the word left behind must still be a real word.</p>
+    <div class="howto">
+      <div class="howto-col">
+        <h2>THE TWIST</h2>
+        <p>Every patient is one long word. Each cut shrinks it by one letter. Cut wrong — leave a non-word — and you lose a life. Save the patient by cutting it down to its tiny <b>core word</b> (2–3 letters).</p>
+        <p>Example operation, one cut at a time:</p>
+        <div id="title-demo" class="demo"></div>
+      </div>
+      <div class="howto-col">
+        <h2>HOW TO PLAY</h2>
+        <ul>
+          <li><b>Click a letter tile</b> (or press <b>1–9</b>) to cut that letter out.</li>
+          <li><b>Score:</b> cut letter's value + letters left, times your streak. Rare letters pay more.</li>
+          <li><b>3 lives.</b> A bad cut costs one. <b>150 seconds</b> for 3 patients.</li>
+          <li><b>H</b> buys a second opinion (−15 pts) — it points at one good cut.</li>
+          <li>No legal cut left? <b>Abandon the patient</b> (−1 life) and move on to the next.</li>
+          <li>Finish a patient: <b>+50 bonus</b>. Streaks of 3+ cuts multiply points.</li>
+        </ul>
+        <p id="title-best" class="muted"></p>
+      </div>
+    </div>
+    <button id="start-btn" class="big-btn" type="button">▶ &nbsp;START OPERATING</button>
+    <p class="muted small">Mouse + keyboard. No install, no network — the whole word bank lives in this page.</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <span id="hud-score" class="hud-item">Score 0</span>
+      <span id="hud-patient" class="hud-item">Patient 1/3</span>
+      <span id="hud-time" class="hud-item">⏱ 2:30</span>
+      <span id="hud-lives" class="hud-item">♥♥♥ 3 lives</span>
+      <span id="hud-streak" class="hud-item">Streak —</span>
+    </div>
+    <div class="progress"><div id="progress-fill"></div></div>
+    <p id="hud-progress" class="progress-label">Cuts 0/7 — reach 2 letters</p>
+    <h2 id="patient-name" class="patient-name">Patient 1: STARTLING</h2>
+    <p id="patient-blurb" class="muted">Cut it down to a 2-letter core.</p>
+    <div id="tiles" class="tiles" role="group" aria-label="Word letters — click one to cut it"></div>
+    <p id="word-length" class="muted">9 letters — target: 2</p>
+    <p id="feedback" class="feedback good">Pick a letter tile to cut.</p>
+    <div class="play-row">
+      <button id="hint-btn" class="btn" type="button">💡 Second opinion (H) −15 pts</button>
+      <button id="abandon-btn" class="btn danger" type="button" disabled>✂ Abandon patient −1 life</button>
+      <button id="restart-btn" class="btn" type="button">↻ Restart run</button>
+    </div>
+    <div class="history-box">
+      <h3>OPERATION LOG</h3>
+      <ul id="history"></ul>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-over" class="screen" hidden>
+    <p class="kicker">OPERATION COMPLETE</p>
+    <h1>RESULTS</h1>
+    <p id="final-reason" class="tagline"></p>
+    <p id="final-score" class="final-score">Score 0</p>
+    <p id="final-best" class="muted"></p>
+    <div class="results-grid">
+      <div><span id="final-patients">Patients saved: 0 / 3</span></div>
+      <div><span id="final-cuts">Successful cuts: 0</span></div>
+      <div><span id="final-hints">Second opinions used: 0</span></div>
+    </div>
+    <h3>WORDS YOU SAVED</h3>
+    <ul id="final-words" class="final-words"></ul>
+    <button id="again-btn" class="big-btn" type="button">↻ &nbsp;OPERATE AGAIN (Space)</button>
+    <p class="muted small">Tip for next run: rare letters (J, Q, X, Z) are worth the most — cut them while the word still survives.</p>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
